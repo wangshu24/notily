@@ -32,3 +32,16 @@ class SimpleCache<K, V> {
 }
 ```
 
+1. Cache invalidation Problems:
+- The current implementations lack cache eviction on read expired entry and write for close to expiration
+
+2. Misused of time utils for TTL
+- Using the currentTimeMillis can lead to timestamp being backward or forward, leading to keys never expering or all being evicted, uncertain behaviour and random spike latency
+- Better to use nanotime since all keys are within the same JVM cache instance
+
+3. Non thread safe - race condition 
+- There is no synchronized to guard the entries from being written while in read
+- Addiotionally, we can add fuzzer to the TTL to have variants of TTL, avoiding mass key eviction
+
+4. Size function is misleading
+- Since expired entries are not evicted, size can return stale key included
