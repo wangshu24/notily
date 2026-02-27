@@ -1,0 +1,108 @@
+.sticky-note {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  border-radius: 4px;
+  box-shadow: 2px 4px 14px rgba(0,0,0,0.35), 0 1px 3px rgba(0,0,0,0.2);
+  transition: box-shadow 0.15s ease;
+  will-change: transform;
+}
+
+.sticky-note--dragging {
+  box-shadow: 6px 12px 32px rgba(0,0,0,0.5);
+  opacity: 0.92;
+  cursor: grabbing;
+}
+
+.note-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px 5px;
+  border-radius: 4px 4px 0 0;
+  background-color: rgba(0,0,0,0.08);
+  cursor: grab;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.note-header:active {
+  cursor: grabbing;
+}
+
+.note-colors {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.color-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.1s ease;
+  outline: none;
+  flex-shrink: 0;
+}
+
+.color-swatch:hover {
+  transform: scale(1.25);
+}
+
+.color-swatch--active {
+  border-color: rgba(0,0,0,0.55);
+  transform: scale(1.15);
+}
+
+.note-drag-hint {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(0,0,0,0.18) 0px,
+    rgba(0,0,0,0.18) 3px,
+    transparent 3px,
+    transparent 6px
+  );
+}
+
+.note-content {
+  flex: 1;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(0,0,0,0.82);
+  cursor: text;
+}
+
+.note-content::placeholder {
+  color: rgba(0,0,0,0.35);
+  font-style: italic;
+}
+
+.resize-handle {
+  position: absolute;
+  z-index: 10;
+}
+
+.resize-n  { top: -4px;    left: 10px;  right: 10px; height: 8px; cursor: ns-resize; }
+.resize-s  { bottom: -4px; left: 10px;  right: 10px; height: 8px; cursor: ns-resize; }
+.resize-e  { right: -4px;  top: 10px;   bottom: 10px; width: 8px; cursor: ew-resize; }
+.resize-w  { left: -4px;   top: 10px;   bottom: 10px; width: 8px; cursor: ew-resize; }
+
+.resize-nw { top: -4px;    left: -4px;   width: 14px; height: 14px; cursor: nw-resize; }
+.resize-ne { top: -4px;    right: -4px;  width: 14px; height: 14px; cursor: ne-resize; }
+.resize-sw { bottom: -4px; left: -4px;   width: 14px; height: 14px; cursor: sw-resize; }
+.resize-se { bottom: -4px; right: -4px;  width: 14px; height: 14px; cursor: se-resize; }
+
